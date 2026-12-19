@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>示例 · 垂直 AI 图片模板（内部评审）</title>
+  <meta name="description" content="内部评审原型：选模板、选示例照片、看带水印预览、示例解锁。全部为示例数据。">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232f5bea'/></svg>">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="./index.html">示例合影模板</a>
+      <nav>
+        <a href="./index.html">模板墙</a>
+        <a href="#how">流程</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="wrap">
+      <span class="tag">示例</span>
+      <span>内部评审原型 · 全部示例数据 · 本地演示生成 · 不调用付费接口 · 不收款 · 未接入公开首页</span>
+    </div>
+  </div>
+
+  <main class="wrap page">
+    <ol class="steps" aria-label="评审点击路径">
+      <li data-step="wall">1. 选模板</li>
+      <li data-step="upload">2. 选示例照片</li>
+      <li data-step="preview">3. 带水印预览</li>
+      <li data-step="pay">4. 示例解锁</li>
+      <li data-step="result">5. 高清结果</li>
+    </ol>
+
+    <section id="view-wall">
+      <h1>选一个合照模板</h1>
+      <p class="lead">宠物与节日合照模板墙。图由页面内 SVG 绘制，无外链图片、无真人肖像。点一张卡片进入上传页。</p>
+      <div class="wall" id="wall-grid"></div>
+      <p class="note-line" id="how">评审路径：选模板 → 选示例照片 → 生成带水印预览 → 示例价解锁 → 查看无水印结果。单次付费，不绑订阅。</p>
+    </section>
+
+    <section id="view-upload" class="hidden">
+      <div class="layout">
+        <div>
+          <h1 id="upload-title">上传页</h1>
+          <p class="lead" id="upload-desc"></p>
+          <div class="panel">
+            <h2>示例照片</h2>
+            <p>页面自带三张示例图，点选即可。不要求、也不接收真实用户照片。</p>
+            <div class="samples" id="sample-row"></div>
+            <div class="actions">
+              <button class="btn" type="button" id="btn-generate" disabled>生成带水印预览</button>
+              <button class="btn ghost" type="button" id="btn-back-wall">返回模板墙</button>
+            </div>
+            <p class="status" id="upload-status"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>当前模板 · 示例</h2>
+          <div class="preview-frame" id="upload-art"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-preview" class="hidden">
+      <h1>带水印预览</h1>
+      <p class="lead">本地演示合成，画面叠加「示例预览」水印。确认构图后再决定是否单次解锁。</p>
+      <div class="layout">
+        <div class="preview-frame">
+          <canvas id="preview-canvas" width="720" height="540"></canvas>
+        </div>
+        <div class="panel">
+          <h2 id="preview-caption">示例预览</h2>
+          <p>此图仅供评审流程。水印用于演示「先免费看预览」。</p>
+          <div class="price-box">
+            <div class="label">示例价 · 单次解锁高清</div>
+            <div class="amount">¥9.9</div>
+            <p>不绑订阅。以下为演示标价，不会产生真实扣款。</p>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" id="btn-unlock">解锁高清</button>
+            <button class="btn ghost" type="button" id="btn-restart-preview">重新选择</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pay" class="hidden">
+      <h1>示例支付确认</h1>
+      <p class="lead">这是评审用的支付确认页，不会连接支付渠道，也不会收款。</p>
+      <div class="panel" style="max-width:520px">
+        <h2>确认解锁</h2>
+        <p>模板：<strong id="pay-template"></strong></p>
+        <div class="price-box">
+          <div class="label">示例价</div>
+          <div class="amount">¥9.9</div>
+          <p>单次解锁无水印高清图。示例订单号 SAMPLE-20261219。</p>
+        </div>
+        <p class="note-line">点击确认仅切换到演示结果页。</p>
+        <div class="actions">
+          <button class="btn" type="button" id="btn-confirm-pay">确认示例支付（不收款）</button>
+          <button class="btn ghost" type="button" id="btn-back-preview">返回预览</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-result" class="hidden">
+      <h1>无水印高清结果</h1>
+      <p class="lead">示例解锁完成。可点下载做演示保存，文件仍为示例合成图。</p>
+      <div class="layout">
+        <div class="preview-frame">
+          <canvas id="result-canvas" width="720" height="540"></canvas>
+        </div>
+        <div class="panel">
+          <h2 id="result-caption">示例高清结果</h2>
+          <p>水印已去掉。此结果由浏览器本地绘制，不是真实模型出图。</p>
+          <div class="actions">
+            <button class="btn" type="button" id="btn-download">下载演示图</button>
+            <button class="btn ghost" type="button" id="btn-again">再试一个模板</button>
+          </div>
+          <p class="status" id="download-status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="proto-footer">
+    <div class="wrap">
+      <span class="tag muted">示例</span>
+      <p>内部评审原型，不对外发布。未改动公开首页、隐私政策与服务条款，也未从公开首页链接到本页。</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
