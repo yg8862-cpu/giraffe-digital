@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Muse Glimmer 本地部署演示</title>
+  <meta name="description" content="本机流程自动化演示：示例数据留在本机。全部内容均为演示。">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="./index.html">Muse Glimmer 本地演示</a>
+      <nav>
+        <a href="#status">本机状态</a>
+        <a href="#tasks">选任务</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-banner">
+    <div class="wrap">
+      <span class="badge">演示</span>
+      <span>给重视隐私的中小企业看的本地流程自动化演示。不下载模型，不调用外部模型接口，不含客户真实数据。</span>
+    </div>
+  </div>
+
+  <main class="wrap demo-main">
+    <div class="hero demo-hero">
+      <h1>数据留在本机，先把一件事做完。</h1>
+      <p>选一个本地任务，看处理过程，再看结果。用来判断本地部署方案能不能拿去给客户演示。</p>
+      <p class="note">本页是可点击原型。处理步骤由页面内脚本模拟，用来展示流程，不是真实模型推理。</p>
+    </div>
+
+    <section id="status">
+      <h2>本机状态</h2>
+      <div class="grid status-grid">
+        <div class="card">
+          <p class="status-ok">模型在本地</p>
+          <p>Muse Glimmer 按本机运行展示。<span class="badge">演示</span></p>
+        </div>
+        <div class="card">
+          <p class="status-ok">数据不出门</p>
+          <p>示例报价和示例邮件只在这个页面里处理。<span class="badge">演示</span></p>
+        </div>
+        <div class="card">
+          <p class="status-ok">无外部接口</p>
+          <p>不下载模型，不放密钥，不连接外部模型服务。<span class="badge">演示</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks">
+      <h2>选一个本地任务</h2>
+      <div class="grid">
+        <button type="button" class="card task-card" data-task="quote" aria-pressed="false">
+          <p class="step">任务一 · 示例</p>
+          <h3>整理一份示例报价单</h3>
+          <p>把示例报价拆成品名、数量、单价和合计，方便发给客户前先在本机核对。</p>
+        </button>
+        <button type="button" class="card task-card" data-task="mail" aria-pressed="false">
+          <p class="step">任务二 · 示例</p>
+          <h3>把一段示例邮件整理成待办</h3>
+          <p>从示例邮件里抽出要做的事，生成待办清单。可在第一个任务之后切换过来再跑一遍。</p>
+        </button>
+      </div>
+
+      <div id="sample-box" class="card hidden" style="margin-top:20px">
+        <p class="step" id="sample-label">示例</p>
+        <pre class="sample" id="sample-text"></pre>
+        <div class="actions">
+          <button type="button" class="btn" id="start-btn" disabled>开始</button>
+          <button type="button" class="btn ghost" id="reset-btn">重选任务</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress-section" class="hidden">
+      <h2>处理过程</h2>
+      <div class="card">
+        <ol class="steps" id="step-list"></ol>
+        <p class="log" id="log-line"></p>
+      </div>
+    </section>
+
+    <section id="result-section" class="hidden">
+      <h2>结果</h2>
+      <div class="card" id="result-body"></div>
+      <div class="card privacy-note">
+        <h3>数据未离开本机</h3>
+        <p id="privacy-body"></p>
+        <p class="note">以上说明对应本次演示。真实本地模型部署、安装包和上线不在本次范围内。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="badge">演示</span>
+      <p>Muse Glimmer 本地部署演示原型。公开首页未链接到本页。示例数据仅供内部判断演示流程。</p>
+    </div>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>
