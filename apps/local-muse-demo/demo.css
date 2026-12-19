@@ -14,7 +14,9 @@
 .task-card:hover{border-color:#cfd8f7}
 .task-card.selected{border-color:#2f5bea;box-shadow:0 0 0 1px #2f5bea}
 .task-card h3{margin:0 0 6px}
-.sample{white-space:pre-wrap;background:#f8f9fb;border:1px solid #eef0f4;border-radius:12px;padding:16px;font-size:14px;color:#1a1d24;margin:12px 0 0}
+.sample{background:#f8f9fb;border:1px solid #eef0f4;border-radius:12px;padding:16px;font-size:14px;color:#1a1d24;margin:12px 0 0}
+.sample p{margin:0 0 8px;color:#1a1d24}
+.sample p:last-child{margin-bottom:0}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 button.btn{border:0;cursor:pointer;font:inherit}
 button.btn:disabled{opacity:.45;cursor:not-allowed}

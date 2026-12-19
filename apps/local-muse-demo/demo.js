@@ -6,14 +6,14 @@
       id: "quote",
       title: "整理示例报价单",
       sampleLabel: "示例报价单",
-      sample:
-        "示例报价单 Q-DEMO-041\n" +
-        "客户：示例商贸（演示）\n" +
-        "日期：2026-12-18\n" +
-        "1. A4 复印纸  20 箱  单价 ¥86.00\n" +
-        "2. 中性笔    50 盒  单价 ¥12.00\n" +
-        "3. 文件夹    30 个  单价 ¥8.50\n" +
-        "备注：下周送到示例仓库。本页数据均为示例。",
+      sampleHtml:
+        "<p>示例报价单 Q-DEMO-041<br>客户：示例商贸（演示）<br>日期：2026-12-18</p>" +
+        "<table class=\"result-table\"><thead><tr><th>品名</th><th>数量</th><th>单价</th></tr></thead><tbody>" +
+        "<tr><td>A4 复印纸</td><td>20 箱</td><td>¥86.00</td></tr>" +
+        "<tr><td>中性笔</td><td>50 盒</td><td>¥12.00</td></tr>" +
+        "<tr><td>文件夹</td><td>30 个</td><td>¥8.50</td></tr>" +
+        "</tbody></table>" +
+        "<p>备注：下周送到示例仓库。本页数据均为示例。</p>",
       steps: [
         { label: "读取本机示例报价单", hint: "只打开当前页里的示例文本，不访问网络。" },
         { label: "识别品名、数量和单价", hint: "在本机拆出三行物料。" },
@@ -33,11 +33,9 @@
       id: "mail",
       title: "把示例邮件整理成待办",
       sampleLabel: "示例邮件",
-      sample:
-        "示例邮件\n" +
-        "发件人：示例客户 李经理（演示）\n" +
-        "主题：下周物料与对账\n" +
-        "正文：请把上周对账单发我一份，另外周五前确认复印纸到货时间。发票抬头用示例商贸。本页数据均为示例。",
+      sampleHtml:
+        "<p>发件人：示例客户 李经理（演示）<br>主题：下周物料与对账</p>" +
+        "<p>正文：请把上周对账单发我一份，另外周五前确认复印纸到货时间。发票抬头用示例商贸。本页数据均为示例。</p>",
       steps: [
         { label: "读取本机示例邮件", hint: "只打开当前页里的示例文本，不访问网络。" },
         { label: "提取请求事项", hint: "找出对账、到货确认和发票抬头。" },
@@ -105,9 +103,10 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-task") === id ? "true" : "false");
     });
     sampleLabel.textContent = task.sampleLabel + " · 示例";
-    sampleText.textContent = task.sample;
+    sampleText.innerHTML = task.sampleHtml;
     setHidden(sampleBox, false);
     startBtn.disabled = false;
+    startBtn.textContent = "开始";
     setHidden(progressSection, true);
     setHidden(resultSection, true);
     logLine.textContent = "";
