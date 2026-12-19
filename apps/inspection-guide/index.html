@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>跨境验货指导 — 示例原型</title>
+  <meta name="description" content="第一视角验货指导示例原型。示例数据，不调用付费接口。">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide-app">
+  <header>
+    <div class="wrap">
+      <a class="logo" href="./index.html">验货指导</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langZh" aria-pressed="true">中文</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="screenPick">
+      <p class="sample-tag" id="sampleBanner">示例</p>
+      <h1 id="pickTitle">跨境验货第一视角指导</h1>
+      <p class="lead" id="pickLead">选一个品类，手机对准样品。画面上给出实时提示，结束时出清单。用来判断能不能做成按次服务。</p>
+      <div class="cat-list" id="catList"></div>
+      <div class="card spec-card" id="specCard"></div>
+      <p class="note" id="pickNote">示例样品和示例提示。没有真实模型，也不调用付费接口。</p>
+    </section>
+
+    <section id="screenInspect" class="hidden">
+      <p class="status-line" id="inspectStatus"></p>
+      <div class="viewfinder" id="viewfinder">
+        <video id="camera" playsinline muted autoplay class="hidden"></video>
+        <img id="sampleFrame" alt="">
+        <div class="scan-line" id="scanLine"></div>
+        <div class="badge hidden" id="sampleBadge">示例画面</div>
+        <div class="live" id="liveBadge">实时提示</div>
+        <div id="markers"></div>
+      </div>
+      <div class="hints" id="hintList"></div>
+    </section>
+
+    <section id="screenReport" class="hidden">
+      <p class="sample-tag" id="reportSample">示例</p>
+      <h1 id="reportTitle">验货清单</h1>
+      <p class="lead" id="reportLead"></p>
+      <div class="card report-block">
+        <h2 id="passHead">通过项</h2>
+        <div id="passList"></div>
+      </div>
+      <div class="card report-block">
+        <h2 id="issueHead">问题项</h2>
+        <div id="issueList"></div>
+      </div>
+      <div class="card report-block">
+        <h2 id="adviceHead">建议</h2>
+        <div id="adviceList"></div>
+      </div>
+    </section>
+
+    <section id="screenPreview" class="hidden">
+      <h1 id="previewTitle">清单预览</h1>
+      <p class="lead" id="previewLead">页面内预览，不发送邮件。</p>
+      <article class="preview-sheet" id="previewSheet"></article>
+    </section>
+  </main>
+
+  <div class="dock">
+    <div class="inner" id="dockInner"></div>
+  </div>
+
+  <script src="guide.js"></script>
+</body>
+</html>
