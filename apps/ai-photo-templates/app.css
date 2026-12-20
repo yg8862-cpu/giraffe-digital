@@ -58,8 +58,18 @@
   border: 1px solid #eef0f4; border-radius: 12px; overflow: hidden; background: #f8f9fb;
   min-height: 280px; display: flex; align-items: center; justify-content: center;
 }
-.preview-frame canvas, .preview-frame svg { display: block; width: 100%; height: auto; }
-.preview-frame canvas { max-height: 420px; object-fit: contain; background: #f8f9fb; }
+.preview-frame canvas, .preview-frame svg, .preview-frame img { display: block; width: 100%; height: auto; }
+.preview-frame canvas, .preview-frame img { max-height: 420px; object-fit: contain; background: #f8f9fb; }
+
+.dropzone {
+  display: block; border: 1px dashed #cfd8f7; border-radius: 12px; padding: 18px;
+  background: #f8f9fb; cursor: pointer; margin: 12px 0 16px; color: #1a1d24;
+}
+.dropzone.dragover { border-color: #2f5bea; background: #f4f7ff; }
+.dropzone input { display: none; }
+.dropzone strong { display: block; margin-bottom: 4px; }
+.dropzone span { display: block; color: #555; font-size: 14px; }
+.dropzone.error { border-color: #c62828; }
 
 .samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
 .sample {

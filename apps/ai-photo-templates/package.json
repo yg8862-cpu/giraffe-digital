@@ -1,0 +1,19 @@
+{
+  "name": "ai-photo-templates",
+  "private": true,
+  "version": "0.2.0",
+  "description": "One-time HD unlock photo templates with FAL generation and Creem checkout.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "sharp": "^0.35.6"
+  }
+}
