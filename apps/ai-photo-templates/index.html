@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pet &amp; Holiday Photo Templates — $4.99 HD unlock</title>
+  <meta name="description" content="Pick a pet or holiday template, upload a photo, preview with a watermark, then unlock the HD image once for $4.99.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232f5bea'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="./">Photo Templates</a>
+      <nav>
+        <a href="./">Templates</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="banner" id="mode-banner">
+    <div class="wrap">
+      <span class="tag" id="mode-tag">Demo Mode</span>
+      <span id="mode-copy">Checking server keys…</span>
+    </div>
+  </div>
+
+  <main class="wrap page">
+    <ol class="steps" aria-label="Checkout path">
+      <li data-step="wall">1. Pick template</li>
+      <li data-step="upload">2. Upload photo</li>
+      <li data-step="preview">3. Watermarked preview</li>
+      <li data-step="pay">4. Unlock HD</li>
+      <li data-step="result">5. Download</li>
+    </ol>
+
+    <section id="view-wall">
+      <h1>Pet and holiday photo templates</h1>
+      <p class="lead">Choose a look, upload a pet photo or use a sample, then preview a watermarked result. Unlock the HD file once for $4.99. No subscription.</p>
+      <div class="wall" id="wall-grid"></div>
+      <p class="note-line" id="how">One-time HD unlock · $4.99 · watermarked preview first · no subscription</p>
+    </section>
+
+    <section id="view-upload" class="hidden">
+      <div class="layout">
+        <div>
+          <h1 id="upload-title">Upload a photo</h1>
+          <p class="lead" id="upload-desc"></p>
+          <div class="panel">
+            <h2>Your photo</h2>
+            <p>JPEG, PNG, or WebP up to 10MB. Or pick a built-in sample for a quick test.</p>
+            <label class="dropzone" id="dropzone">
+              <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp">
+              <strong>Drop a photo here or click to choose</strong>
+              <span id="file-label">No file selected</span>
+            </label>
+            <div class="samples" id="sample-row"></div>
+            <div class="actions">
+              <button class="btn" type="button" id="btn-generate" disabled>Generate preview</button>
+              <button class="btn ghost" type="button" id="btn-back-wall">Back to templates</button>
+            </div>
+            <p class="status" id="upload-status"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Selected template</h2>
+          <div class="preview-frame" id="upload-art"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-preview" class="hidden">
+      <h1>Watermarked preview</h1>
+      <p class="lead">This preview is watermarked and downscaled. The HD file stays on the server until unlock.</p>
+      <div class="layout">
+        <div class="preview-frame">
+          <img id="preview-image" alt="Watermarked preview">
+        </div>
+        <div class="panel">
+          <h2 id="preview-caption">Preview</h2>
+          <p id="preview-note">Review the composition, then unlock the HD image.</p>
+          <div class="price-box">
+            <div class="label">One-time HD unlock</div>
+            <div class="amount">$4.99</div>
+            <p>No subscription. Pay once to download the unwatermarked file.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" id="btn-unlock">Unlock HD ($4.99)</button>
+            <button class="btn ghost" type="button" id="btn-restart-preview">Choose another photo</button>
+          </div>
+          <p class="status" id="preview-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pay" class="hidden">
+      <h1 id="pay-title">Unlock HD</h1>
+      <p class="lead" id="pay-lead">You will be redirected to Creem checkout for a one-time $4.99 payment.</p>
+      <div class="panel" style="max-width:520px">
+        <h2>Confirm unlock</h2>
+        <p>Template: <strong id="pay-template"></strong></p>
+        <div class="price-box">
+          <div class="label">One-time price</div>
+          <div class="amount">$4.99</div>
+          <p id="pay-copy">HD download after payment. No subscription.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="btn-confirm-pay">Continue to checkout</button>
+          <button class="btn ghost" type="button" id="btn-back-preview">Back to preview</button>
+        </div>
+        <p class="status" id="pay-status"></p>
+      </div>
+    </section>
+
+    <section id="view-result" class="hidden">
+      <h1>HD result</h1>
+      <p class="lead" id="result-lead">Unlock confirmed. Download the unwatermarked HD PNG.</p>
+      <div class="layout">
+        <div class="preview-frame">
+          <img id="result-image" alt="Unlocked HD result">
+        </div>
+        <div class="panel">
+          <h2 id="result-caption">Unlocked HD</h2>
+          <p id="result-note">The watermark is removed after unlock verification.</p>
+          <div class="actions">
+            <a class="btn" id="btn-download" href="#">Download HD</a>
+            <button class="btn ghost" type="button" id="btn-again">Try another template</button>
+          </div>
+          <p class="status" id="download-status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="proto-footer">
+    <div class="wrap">
+      <p>Internal review build. Public homepage, privacy, and terms are unchanged and do not link here.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
